@@ -10,19 +10,29 @@ public class Product {
 
     @Id
     private String id;
+
     private String name;
-    private String description;
+    private String category;
+
+    // Stok bilgileri
+    private Integer currentStock;
+    private Integer minThreshold;
+
+    // Fiyat ve satış hızı
     private BigDecimal price;
-    private Integer stockQuantity;
+    private Double dailySalesAverage;
 
     public Product() {
     }
 
-    public Product(String name, String description, BigDecimal price, Integer stockQuantity) {
+    public Product(String name, String category, Integer currentStock, Integer minThreshold, BigDecimal price,
+            Double dailySalesAverage) {
         this.name = name;
-        this.description = description;
+        this.category = category;
+        this.currentStock = currentStock;
+        this.minThreshold = minThreshold;
         this.price = price;
-        this.stockQuantity = stockQuantity;
+        this.dailySalesAverage = dailySalesAverage;
     }
 
     public String getId() {
@@ -41,12 +51,28 @@ public class Product {
         this.name = name;
     }
 
-    public String getDescription() {
-        return description;
+    public String getCategory() {
+        return category;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public Integer getCurrentStock() {
+        return currentStock;
+    }
+
+    public void setCurrentStock(Integer currentStock) {
+        this.currentStock = currentStock;
+    }
+
+    public Integer getMinThreshold() {
+        return minThreshold;
+    }
+
+    public void setMinThreshold(Integer minThreshold) {
+        this.minThreshold = minThreshold;
     }
 
     public BigDecimal getPrice() {
@@ -57,11 +83,18 @@ public class Product {
         this.price = price;
     }
 
-    public Integer getStockQuantity() {
-        return stockQuantity;
+    public Double getDailySalesAverage() {
+        return dailySalesAverage;
     }
 
-    public void setStockQuantity(Integer stockQuantity) {
-        this.stockQuantity = stockQuantity;
+    public void setDailySalesAverage(Double dailySalesAverage) {
+        this.dailySalesAverage = dailySalesAverage;
+    }
+
+    public Integer getEstimatedDays() {
+        if (currentStock == null || dailySalesAverage == null || dailySalesAverage <= 0) {
+            return null;
+        }
+        return (int) Math.round(currentStock / dailySalesAverage);
     }
 }

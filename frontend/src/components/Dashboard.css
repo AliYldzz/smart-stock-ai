@@ -1,0 +1,407 @@
+/* AI Dashboard Styling (Vanilla CSS) */
+* {
+  box-sizing: border-box;
+}
+
+.dashboard-container {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden; /* Yan taşmaları kesin olarak engeller */
+  background-color: #0f172a; 
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  padding: 2rem 1rem; /* Üstten ve yandan padding kısıldı ki ekrana tam sığsın */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.dashboard-header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+  
+  /* Harf Kesilmelerini (Clipping) Engelle */
+  line-height: 1.4;
+  padding: 0.2em 0;
+  display: inline-block;
+  overflow: visible;
+}
+
+.dashboard-header p {
+  color: #94a3b8;
+  font-size: 1.15rem;
+}
+
+/* =========================================
+   PRODUCT SELECTOR (Ürün Seçici Tasarımı)
+   ========================================= */
+
+.product-selector-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  width: 100%;
+}
+
+.select-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+}
+
+.product-select {
+  width: 100%;
+  padding: 1.2rem 3rem 1.2rem 1.5rem;
+  appearance: none;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 30px;
+  color: #f8fafc;
+  font-size: 1.15rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.product-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.product-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.product-select option {
+  background: #0f172a;
+  color: #f1f5f9;
+  padding: 0.5rem;
+}
+
+.select-icon {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.generate-btn {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  border: none;
+  padding: 1rem 3rem;
+  border-radius: 30px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.generate-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px rgba(139, 92, 246, 0.8);
+}
+
+.generate-btn:disabled {
+  opacity: 0.5;
+  background: #334155;
+  box-shadow: none;
+  color: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.generate-btn.generating {
+  background: linear-gradient(135deg, #1e293b, #334155);
+}
+
+.spin {
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================
+   YATAY KART DİZİLİMİ (Flexbox Grid)
+   ========================================= */
+
+.dashboard-main {
+  width: 100%;
+  max-width: 1440px; /* Ekranın geneline yayılan Premium 1440px Kapsayıcı */
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timeline-header h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.robot-icon {
+  color: #38bdf8;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+}
+
+/* Yatay Container Flex */
+.forecast-grid-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap; /* Ekrana sığmazsa alt satıra geç (Responsive) */
+  gap: 1rem;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Her Bir Günlük Kart */
+.forecast-day-card {
+  flex: 1 1 125px; /* Minimum 125px genişlik, eşit payda büyür */
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+  padding: 1.25rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forecast-day-card:hover {
+  transform: translateY(-5px);
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(74, 222, 128, 0.5);
+  box-shadow: 0 8px 20px rgba(74, 222, 128, 0.15);
+}
+
+/* Tarih Bölümü (Üst) */
+.forecast-day-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  color: #93c5fd;
+  font-weight: 600;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.date-icon {
+  color: #60a5fa;
+}
+
+/* Tahmin ve Metin Bölümü (Alt) */
+.forecast-day-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.forecast-day-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.3;
+}
+
+.forecast-day-text strong {
+  font-size: 2.2rem;
+  color: #4ade80;
+  font-weight: 800;
+  text-shadow: 0 0 15px rgba(74, 222, 128, 0.3);
+}
+
+.trend-text-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.trend-icon-inline {
+  color: #4ade80;
+}
+
+/* =========================================
+   CHARTJS KAPSAYICI (Electric Blue Chart)
+   ========================================= */
+
+.chart-container-modern {
+  width: 100%;
+  height: 320px;
+  margin-bottom: 4rem; /* Grafik ile kartlar arasındaki mesafe arttırıldı */
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 20px;
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  box-shadow: 0 10px 30px -5px rgba(56, 189, 248, 0.1);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.chart-container-modern:hover {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(56, 189, 248, 0.3);
+  box-shadow: 0 15px 40px -10px rgba(56, 189, 248, 0.2);
+}
+
+/* AI Insight (Grafik Altı Not) */
+.ai-insight-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 1.25rem 2rem;
+  border-radius: 12px;
+  color: #bae6fd;
+  font-size: 1.15rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.05);
+}
+
+.insight-icon {
+  color: #38bdf8;
+}
+
+.ai-insight-text strong {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+/* Peak (Zirve) Kartı Vurgusu */
+.forecast-day-card.peak-card {
+  border-color: #38bdf8;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4), inset 0 0 10px rgba(56, 189, 248, 0.1);
+  transform: translateY(-5px);
+}
+
+.forecast-day-card.peak-card:hover {
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.6), inset 0 0 15px rgba(56, 189, 248, 0.2);
+  transform: translateY(-8px);
+}
+
+.peak-icon {
+  color: #38bdf8;
+}
+
+.peak-strong {
+  color: #38bdf8 !important;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.5) !important;
+}
+
+/* =========================================
+   STATES (Loaders)
+   ========================================= */
+
+/* =========================================
+   STATES (Loaders)
+   ========================================= */
+
+.loader-modern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4rem;
+  color: #38bdf8;
+}
+
+.loader-icon {
+  margin-bottom: 1.5rem;
+}
+
+.loader-modern p {
+  font-size: 1.2rem;
+  font-weight: 500;
+  animation: pulse 1.5s infinite;
+  color: #7dd3fc;
+}
+
+.error-message {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  margin-top: 2rem;
+}
+
+/* Toast */
+.toast-notification {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  background: #10b981; 
+  color: #022c22;
+  padding: 1.2rem 1.8rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+  z-index: 1000;
+  animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.toast-icon {
+  color: #064e3b;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(150%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
