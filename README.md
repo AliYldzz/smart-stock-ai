@@ -8,6 +8,17 @@
 
 **SmartStock AI Platform**, işletmelerin geçmiş satış verilerini analiz ederek gelecekteki stok ihtiyaçlarını Yapay Zeka (AI) ve Makine Öğrenimi (Machine Learning) algoritmalarıyla tahmin eden tam kapsamlı (Full-Stack) bir akıllı-stok yönetim asistanıdır.
 
+## 📸 Ekran Görüntüleri (Screenshots)
+
+### 1. Ana Yüz (Dashboard)
+![Ana Sayfa](assets/anasayfa.png)
+
+### 2. Yapay Zeka (AI) İşlem Süreci
+![İşlem Yürütme](assets/ıslem.png)
+
+### 3. Akıllı Satış Dağılımı (Chart)
+![Grafik Analiz](assets/grafık.png)
+
 ## ✨ Özellikler (Features)
 
 - 🧠 **Gelişmiş Makine Öğrenimi Tahminleri:** Scikit-Learn (Linear Regression) tabanlı Python motoru ile geçmiş 15 günlük veri üzerinden gelecek 7 günün Satış/Talep haritasını çıkartabilme özelliği.
