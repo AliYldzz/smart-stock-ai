@@ -34,7 +34,7 @@ const Dashboard = () => {
   const [forecasts, setForecasts] = useState([]);
   const [products, setProducts] = useState([]);
   const [selectedProductId, setSelectedProductId] = useState("");
-  
+
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState(null);
   const [notification, setNotification] = useState("");
@@ -53,18 +53,18 @@ const Dashboard = () => {
 
   const handleRunAI = async () => {
     if (!selectedProductId) return;
-    
+
     setIsGenerating(true);
     setError(null);
     setNotification("");
     setForecasts([]); // Temiz Timeline Başlangıcı
-    
+
     try {
       const data = await runForecast(selectedProductId);
       setForecasts(data || []);
-      
+
       setNotification("Seçili ürünün dinamik AI analizi tamamlandı!");
-      setTimeout(() => setNotification(""), 3500); 
+      setTimeout(() => setNotification(""), 3500);
     } catch (err) {
       console.error("Dashboard RunAI Hatası:", err);
       setError("AI Tahmin verileri üretilemedi. Lütfen backend'i manuel kontrol edin.");
@@ -118,7 +118,7 @@ const Dashboard = () => {
         padding: 12,
         displayColors: false,
         callbacks: {
-          label: function(context) {
+          label: function (context) {
             return `${context.parsed.y} Adet Satış Bekleniyor`;
           }
         }
@@ -148,29 +148,29 @@ const Dashboard = () => {
   };
 
   // --- ZİRVE NOKTASI VE AI İNSIGHT HESAPLAMALARI ---
-  const maxPredictedQuantity = forecasts.length > 0 
-    ? Math.max(...forecasts.map(f => f.predictedQuantity)) 
+  const maxPredictedQuantity = forecasts.length > 0
+    ? Math.max(...forecasts.map(f => f.predictedQuantity))
     : 0;
 
-  const busiestDay = forecasts.length > 0 
-    ? forecasts.find(f => f.predictedQuantity === maxPredictedQuantity)?.forecastDate 
+  const busiestDay = forecasts.length > 0
+    ? forecasts.find(f => f.predictedQuantity === maxPredictedQuantity)?.forecastDate
     : null;
 
   return (
     <div className="dashboard-container">
-      
+
       {/* Toast */}
       {notification && (
         <div className="toast-notification">
-          <CheckCircle2 size={24} className="toast-icon"/>
+          <CheckCircle2 size={24} className="toast-icon" />
           <span>{notification}</span>
         </div>
       )}
 
       <header className="dashboard-header">
         <h1>SmartStock AI Platform</h1>
-        <p>Geçmiş mağaza verilerini Scikit-Learn veri bilimi algoritmalarıyla analiz ederek gelecek 7 günün satış öngörülerini kusursuz bir isabetle çıkartan akıllı tahmin asistanınız.</p>
-        
+        <p>Bu platform geçmiş mağaza verilerini Scikit-Learn veri bilimi algoritmalarıyla analiz ederek gelecek 7 günün satış tahminlerini çıkartmayı amaçlamaktadır</p>
+
         {/* Ürün Seçici UI */}
         <div className="product-selector-container">
           {products.length === 0 ? (
@@ -183,7 +183,7 @@ const Dashboard = () => {
           ) : (
             <>
               <div className="select-wrapper">
-                <select 
+                <select
                   className="product-select"
                   value={selectedProductId}
                   onChange={(e) => setSelectedProductId(e.target.value)}
@@ -198,7 +198,7 @@ const Dashboard = () => {
                 <ChevronDown className="select-icon" size={20} />
               </div>
 
-              <button 
+              <button
                 className={`generate-btn ${isGenerating ? 'generating' : ''}`}
                 onClick={handleRunAI}
                 disabled={isGenerating || !selectedProductId}
@@ -214,17 +214,17 @@ const Dashboard = () => {
       {/* SKELETON HAYALET EKRANI (Yükleniyor) */}
       {isGenerating && (
         <main className="dashboard-main skeleton-wrapper">
-          
+
           <div className="timeline-header">
-            <div className="skeleton skeleton-text" style={{width: '300px', height: '2rem'}}></div>
+            <div className="skeleton skeleton-text" style={{ width: '300px', height: '2rem' }}></div>
           </div>
-          
+
           {/* Skeleton Chart */}
           <div className="chart-container-modern skeleton skeleton-chart"></div>
 
           {/* Skeleton AI Insight */}
-          <div className="ai-insight-text skeleton" style={{borderColor: 'transparent'}}>
-            <div className="skeleton-text" style={{width: '60%'}}></div>
+          <div className="ai-insight-text skeleton" style={{ borderColor: 'transparent' }}>
+            <div className="skeleton-text" style={{ width: '60%' }}></div>
           </div>
 
           {/* Skeleton Cards */}
@@ -234,7 +234,7 @@ const Dashboard = () => {
             ))}
           </div>
 
-          <div className="loader-modern" style={{marginTop: '2rem'}}>
+          <div className="loader-modern" style={{ marginTop: '2rem' }}>
             <Activity size={32} className="spin loader-icon" />
             <p>Yapay Zeka {products.find(p => p.id === selectedProductId)?.name || "ürün"} verilerini analiz ediyor, bu işlem Cloud Server'da yaklaşık 30 saniye sürebilir...</p>
           </div>
@@ -256,7 +256,7 @@ const Dashboard = () => {
       {/* Analiz Sonucu: GRAFİK + Timeline (Akış Çizgisi) Ekranı */}
       {!isGenerating && !error && forecasts.length > 0 && (
         <main className="dashboard-main">
-          
+
           <div className="timeline-header">
             <Bot size={28} className="robot-icon" />
             <h2>{forecasts[0]?.productName || 'Seçili Ürün'} : Önümüzdeki 7 Gün</h2>
@@ -269,34 +269,35 @@ const Dashboard = () => {
 
           {/* AI INSIGHT PANELİ */}
           <div className="ai-insight-text">
-             <Bot size={22} className="insight-icon" />
-             <span><strong>AI Analizi:</strong> Haftanın en yoğun talep günü <strong>{busiestDay}</strong> tarihi olarak öngörülmektedir.</span>
+            <Bot size={22} className="insight-icon" />
+            <span><strong>AI Analizi:</strong> Haftanın en yoğun talep günü <strong>{busiestDay}</strong> tarihi olarak öngörülmektedir.</span>
           </div>
 
           <div className="forecast-grid-container">
             {forecasts.map((item, index) => {
               const isPeak = item.predictedQuantity === maxPredictedQuantity;
               return (
-              <div key={index} className={`forecast-day-card ${isPeak ? 'peak-card' : ''}`}>
-                
-                {/* Sol/Üst: Tarih */}
-                <div className="forecast-day-date">
-                  <Calendar size={16} className={`date-icon ${isPeak ? 'peak-icon' : ''}`} />
-                  <span>{item.forecastDate}</span>
-                </div>
-                
-                {/* Orta/Alt: Adet Sayısı ve Metin */}
-                <div className="forecast-day-content">
-                  <span className="forecast-day-text">
-                    <strong className={isPeak ? 'peak-strong' : ''}>{item.predictedQuantity}</strong> 
-                    <span className="trend-text-wrap">
-                      TAHMİN EDİLEN SATIŞ <TrendingUp size={16} className="trend-icon-inline" />
+                <div key={index} className={`forecast-day-card ${isPeak ? 'peak-card' : ''}`}>
+
+                  {/* Sol/Üst: Tarih */}
+                  <div className="forecast-day-date">
+                    <Calendar size={16} className={`date-icon ${isPeak ? 'peak-icon' : ''}`} />
+                    <span>{item.forecastDate}</span>
+                  </div>
+
+                  {/* Orta/Alt: Adet Sayısı ve Metin */}
+                  <div className="forecast-day-content">
+                    <span className="forecast-day-text">
+                      <strong className={isPeak ? 'peak-strong' : ''}>{item.predictedQuantity}</strong>
+                      <span className="trend-text-wrap">
+                        TAHMİN EDİLEN SATIŞ <TrendingUp size={16} className="trend-icon-inline" />
+                      </span>
                     </span>
-                  </span>
+                  </div>
+
                 </div>
-                
-              </div>
-            )})}
+              )
+            })}
           </div>
 
         </main>
