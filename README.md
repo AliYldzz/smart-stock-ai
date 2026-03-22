@@ -27,6 +27,10 @@
 
 - 🎨 **Futuristik Karar Destek Arayüzü (AI Dashboard):** Neon "Electric Blue" vurgularına sahip interaktif ve dinamik Chart.js tabanlı React Yönetim Paneli.
 
+- 👻 **Skeleton (Hayalet) Ekran Yükleyici:** Yapay zeka veri işlerken veya sunucu uyanırken oluşabilecek gecikmeleri maskeleyen, Premium SaaS sistemlerine özgü Pulse (nefes alan) yer tutucu arayüz animasyonları.
+
+- ⏰ **7/24 Kesintisiz Çalışma (Anti-Sleep):** Render platformunun sunucuyu uyutmasını (Cold Start) engellemek adına, **Cron-job.org** ile entegre çalışarak her 10 dakikada bir otomatik sağlık (`/`) PING'i atan özel HealthCheck mekanizması.
+
 - 🔒 **Sıfır-Güven (Zero-Trust) Güvenlik Stratejisi:** Bütün veritabanı uçları, API Key'ler ve dış kökenli origin (CORS) kuralları statik kodlardan tamamen arındırılıp `.env` gizliliğine bağlanmıştır. Kötü amaçlı NoSQL / CommandLine tetiklemelerine (Inject) karşı yapısal duvarlar çekilmiştir.
 
 - 🐳 **Docker Hazırlığı:** Uygulama Render, AWS, Heroku veya kurumsal ağlar gibi bulut sistemlerine (PaaS/IaaS) saniyeler içinde göç ettirilebilecek tek parçalık (Java + Python + Ubuntu) bütünleşik bir Docker imajına sahiptir.

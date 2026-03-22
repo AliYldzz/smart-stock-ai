@@ -173,39 +173,72 @@ const Dashboard = () => {
         
         {/* Ürün Seçici UI */}
         <div className="product-selector-container">
-          <div className="select-wrapper">
-            <select 
-              className="product-select"
-              value={selectedProductId}
-              onChange={(e) => setSelectedProductId(e.target.value)}
-              disabled={isGenerating}
-            >
-              <option value="" disabled>Lütfen analiz için veritabanından bir ürün seçin...</option>
-              {/* İsim Standardizasyonu: (Kategori) eki tamamen kaldırıldı! */}
-              {products.map(p => (
-                <option key={p.id} value={p.id}>{p.name}</option>
-              ))}
-            </select>
-            <ChevronDown className="select-icon" size={20} />
-          </div>
+          {products.length === 0 ? (
+            <>
+              <div className="select-wrapper">
+                <div className="skeleton skeleton-select"></div>
+              </div>
+              <div className="skeleton skeleton-btn"></div>
+            </>
+          ) : (
+            <>
+              <div className="select-wrapper">
+                <select 
+                  className="product-select"
+                  value={selectedProductId}
+                  onChange={(e) => setSelectedProductId(e.target.value)}
+                  disabled={isGenerating}
+                >
+                  <option value="" disabled>Lütfen analiz için veritabanından bir ürün seçin...</option>
+                  {/* İsim Standardizasyonu: (Kategori) eki tamamen kaldırıldı! */}
+                  {products.map(p => (
+                    <option key={p.id} value={p.id}>{p.name}</option>
+                  ))}
+                </select>
+                <ChevronDown className="select-icon" size={20} />
+              </div>
 
-          <button 
-            className={`generate-btn ${isGenerating ? 'generating' : ''}`}
-            onClick={handleRunAI}
-            disabled={isGenerating || !selectedProductId}
-          >
-            <RefreshCw className={`btn-icon ${isGenerating ? 'spin' : ''}`} size={20} />
-            {isGenerating ? "Yapay Zeka Çalışıyor..." : "Seçili Ürünü Analiz Et"}
-          </button>
+              <button 
+                className={`generate-btn ${isGenerating ? 'generating' : ''}`}
+                onClick={handleRunAI}
+                disabled={isGenerating || !selectedProductId}
+              >
+                <RefreshCw className={`btn-icon ${isGenerating ? 'spin' : ''}`} size={20} />
+                {isGenerating ? "Yapay Zeka Çalışıyor..." : "Seçili Ürünü Analiz Et"}
+              </button>
+            </>
+          )}
         </div>
       </header>
 
-      {/* Yükeleme Durumu */}
+      {/* SKELETON HAYALET EKRANI (Yükleniyor) */}
       {isGenerating && (
-        <div className="loader-modern">
-          <Activity size={48} className="spin loader-icon" />
-          <p>Yapay Zeka {products.find(p => p.id === selectedProductId)?.name || "ürün"} verilerini analiz ediyor...</p>
-        </div>
+        <main className="dashboard-main skeleton-wrapper">
+          
+          <div className="timeline-header">
+            <div className="skeleton skeleton-text" style={{width: '300px', height: '2rem'}}></div>
+          </div>
+          
+          {/* Skeleton Chart */}
+          <div className="chart-container-modern skeleton skeleton-chart"></div>
+
+          {/* Skeleton AI Insight */}
+          <div className="ai-insight-text skeleton" style={{borderColor: 'transparent'}}>
+            <div className="skeleton-text" style={{width: '60%'}}></div>
+          </div>
+
+          {/* Skeleton Cards */}
+          <div className="forecast-grid-container">
+            {Array.from({ length: 7 }).map((_, index) => (
+              <div key={index} className="forecast-day-card skeleton skeleton-card"></div>
+            ))}
+          </div>
+
+          <div className="loader-modern" style={{marginTop: '2rem'}}>
+            <Activity size={32} className="spin loader-icon" />
+            <p>Yapay Zeka {products.find(p => p.id === selectedProductId)?.name || "ürün"} verilerini analiz ediyor, bu işlem Cloud Server'da yaklaşık 30 saniye sürebilir...</p>
+          </div>
+        </main>
       )}
 
       {error && <div className="error-message">{error}</div>}
