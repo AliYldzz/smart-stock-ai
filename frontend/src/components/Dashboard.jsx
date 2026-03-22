@@ -169,7 +169,7 @@ const Dashboard = () => {
 
       <header className="dashboard-header">
         <h1>SmartStock AI Platform</h1>
-        <p>Ürün bazlı akıllı stok projeksiyonu ve pazar tahminlemesi.</p>
+        <p>Geçmiş mağaza verilerini Scikit-Learn veri bilimi algoritmalarıyla analiz ederek gelecek 7 günün satış öngörülerini kusursuz bir isabetle çıkartan akıllı tahmin asistanınız.</p>
         
         {/* Ürün Seçici UI */}
         <div className="product-selector-container">
